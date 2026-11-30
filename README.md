@@ -10,7 +10,10 @@ A backend library management system built using NestJS, Prisma ORM, and PostgreS
 - Prisma ORM
 - Node.js
 
+HEAD
 
+
+ab8cc8c (Week 3 react frontend catalog)
 ## Database Models
 
 ### User
@@ -67,3 +70,38 @@ The database seed file creates:
 - 15 books distributed across the genres
 
 Each book is connected to its corresponding genre using genreId.
+ HEAD
+
+
+Week 3: Frontend Catalog
+
+Built a React frontend using Vite and React Router.
+
+Features
+
+- Responsive book catalog displaying books from the backend API.
+- Book detail page showing individual book information.
+- Genre filtering.
+- Debounced search by book title or author.
+- Loading, error, and empty states.
+
+Technologies
+
+- React
+- Vite
+- React Router DOM
+- JavaScript
+- CSS
+
+Running the Frontend
+
+Navigate to the client directory:
+
+cd client
+npm install
+npm run dev
+
+Configure the backend URL in "client/.env":
+
+VITE_API_URL=http://localhost:3000
+ ab8cc8c (Week 3 react frontend catalog)
