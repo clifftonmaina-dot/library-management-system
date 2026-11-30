@@ -10,22 +10,7 @@ A backend library management system built using NestJS, Prisma ORM, and PostgreS
 - Prisma ORM
 - Node.js
 
-## Project Structure
 
-library-management-system/
-└── api/
-    ├── prisma/
-    │   ├── migrations/
-    │   ├── schema.prisma
-    │   └── seed.ts
-    ├── src/
-    │   ├── prisma/
-    │   │   └── prisma.service.ts
-    │   ├── app.controller.ts
-    │   ├── app.module.ts
-    │   └── app.service.ts
-    ├── .env.example
-    └── package.json
 ## Database Models
 
 ### User
