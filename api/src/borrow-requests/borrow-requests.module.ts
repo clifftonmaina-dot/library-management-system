@@ -1,11 +1,10 @@
 import { Module } from '@nestjs/common';
-import { BorrowRequestsController } from './borrow-requests.controller';
-import { BorrowRequestsService } from './borrow-requests.service';
-import { PrismaModule } from '../prisma/prisma.module';
+import { BorrowRequestsController } from './borrow-requests.controller.js';
+import { BorrowRequestsService } from './borrow-requests.service.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Module({
-  imports: [PrismaModule],
   controllers: [BorrowRequestsController],
-  providers: [BorrowRequestsService],
+  providers: [BorrowRequestsService, PrismaService],
 })
 export class BorrowRequestsModule {}

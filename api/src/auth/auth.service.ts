@@ -39,7 +39,7 @@ export class AuthService {
       },
     });
 
-    const { password, ...result } = user;
+    const { password: _password, ...result } = user;
 
     return {
       message: 'Registration successful',
@@ -77,7 +77,7 @@ export class AuthService {
 
     const accessToken = await this.jwtService.signAsync(payload);
 
-    const { password, ...result } = user;
+    const { password: _password, ...result } = user;
 
     return {
       message: 'Login successful',

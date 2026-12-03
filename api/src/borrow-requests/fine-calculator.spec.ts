@@ -1,4 +1,4 @@
-import { calculateFine } from './fine-calculator';
+import { calculateFine } from './fine-calculator.js';
 
 describe('calculateFine', () => {
   const ratePerDay = 50;

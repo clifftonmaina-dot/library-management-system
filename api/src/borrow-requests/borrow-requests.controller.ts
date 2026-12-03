@@ -9,15 +9,15 @@ import {
   UseGuards,
 } from '@nestjs/common';
 
-import { BorrowRequestsService } from './borrow-requests.service';
-import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto';
-import { UpdateBorrowRequestStatusDto } from './dto/update-borrow-request-status.dto';
+import { BorrowRequestsService } from './borrow-requests.service.js';
+import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto.js';
+import { UpdateBorrowRequestStatusDto } from './dto/update-borrow-request-status.dto.js';
 
 import { Role } from '@prisma/client';
 
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 
 @Controller('borrow-requests')
 @UseGuards(JwtAuthGuard)
@@ -29,10 +29,10 @@ export class BorrowRequestsController {
   @Post()
   create(
     @Body() dto: CreateBorrowRequestDto,
-    @Req() req: any,
+    @Req() req: { user: { userId: string } },
   ) {
     return this.borrowRequestsService.create(
-      req.user.sub,
+      req.user.userId,
       dto,
     );
   }

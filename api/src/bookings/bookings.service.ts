@@ -4,9 +4,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { BookingStatus } from '@prisma/client';
 
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateBookingDto } from './dto/create-booking.dto';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateBookingDto } from './dto/create-booking.dto.js';
 
 @Injectable()
 export class BookingsService {
@@ -27,11 +28,12 @@ export class BookingsService {
       );
     }
 
-    const bookingDate = new Date(${dto.date}T00:00:00.000Z);
-    const startTime = new Date(${dto.date}T${dto.startTime}:00.000Z);
-    const endTime = new Date(${dto.date}T${dto.endTime}:00.000Z);
+    const bookingDate = new Date(`${dto.date}T00:00:00.000Z`);
 
-    if (Number.isNaN(bookingDate.getTime())) {
+    if (
+      Number.isNaN(bookingDate.getTime()) ||
+      bookingDate.toISOString().slice(0, 10) !== dto.date
+    ) {
       throw new BadRequestException('Invalid booking date.');
     }
 
@@ -39,12 +41,15 @@ export class BookingsService {
       throw new BadRequestException('Booking date cannot be in the past.');
     }
 
+    const startTime = new Date(`${dto.date}T${dto.startTime}:00.000Z`);
+    const endTime = new Date(`${dto.date}T${dto.endTime}:00.000Z`);
+
     return this.prisma.$transaction(async (tx) => {
       const conflictingBooking = await tx.booking.findFirst({
         where: {
           spaceId: dto.spaceId,
           bookingDate,
-          status: 'CONFIRMED',
+          status: BookingStatus.CONFIRMED,
           startTime: {
             lt: endTime,
           },

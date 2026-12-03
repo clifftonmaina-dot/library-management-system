@@ -2,10 +2,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto.js';
 import { BorrowStatus } from '@prisma/client';
-import { calculateFine } from './fine-calculator';
+import { calculateFine } from './fine-calculator.js';
 
 const BORROWING_PERIOD_DAYS = 14;
 const FINE_RATE_PER_DAY = 50;
@@ -71,16 +71,16 @@ export class BorrowRequestsService {
       throw new NotFoundException('Borrow request not found.');
     }
 
-    const returnedAt =
+    const returnDate =
       status === BorrowStatus.RETURNED
         ? new Date()
-        : request.returnedAt;
+        : undefined;
 
     const fineAmount =
-      status === BorrowStatus.RETURNED
+      returnDate
         ? calculateFine(
             request.dueDate,
-            returnedAt,
+            returnDate,
             FINE_RATE_PER_DAY,
           )
         : request.fineAmount;
@@ -89,7 +89,7 @@ export class BorrowRequestsService {
       where: { id },
       data: {
         status,
-        returnedAt,
+        returnedAt: returnDate ?? request.returnedAt,
         fineAmount,
       },
       include: {

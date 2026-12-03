@@ -128,3 +128,44 @@ Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
 curl -X POST http://localhost:3000/auth/login \
 -H "Content-Type: application/json" \
 -d '{"email":"librarian@example.com","password":"Password123!"}'
+
+## Borrow Requests and Space Bookings
+
+All Week 5 routes require a bearer access token, except where noted:
+
+| Method | Route | Access |
+| --- | --- | --- |
+| `POST` | `/borrow-requests` | Authenticated user |
+| `GET` | `/borrow-requests` | Librarian |
+| `PATCH` | `/borrow-requests/:id/status` | Librarian |
+| `POST` | `/bookings` | Authenticated user |
+| `GET` | `/bookings` | Librarian |
+
+Create borrow requests by sending one or more book IDs:
+
+```json
+{ "bookIds": ["<book-uuid>", "<another-book-uuid>"] }
+```
+
+Update a request with a `BorrowStatus` value (`PENDING`, `APPROVED`,
+`REJECTED`, `BORROWED`, or `RETURNED`):
+
+```json
+{ "status": "RETURNED" }
+```
+
+Returning a book records its return date and calculates any late fine at 50
+per day. Booking requests use a date-only value and 24-hour times:
+
+```json
+{
+  "spaceId": "<space-uuid>",
+  "date": "YYYY-MM-DD",
+  "startTime": "09:00",
+  "endTime": "10:00"
+}
+```
+
+Spaces must already exist and be active. A booking is rejected if the date or
+times are invalid, the date is in the past, or the requested time overlaps an
+existing confirmed booking for the same space.
