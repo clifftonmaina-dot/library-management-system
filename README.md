@@ -1,107 +1,112 @@
 # Library Management System
 
-A backend library management system built using NestJS, Prisma ORM, and PostgreSQL.
+A full-stack library management application that allows users to browse books, manage reading lists, submit borrowing requests and book study spaces.
 
-## Technologies Used
+## Live Application
 
-- NestJS
-- TypeScript
-- PostgreSQL
-- Prisma ORM
-- Node.js
+- Frontend: https://library-management-system-jet-iota.vercel.app
+- Backend API: https://library-management-system-b01x.onrender.com
 
-HEAD
+## Features
 
+- Browse books and view book details.
+- Search books by title or author.
+- Filter books by genre.
+- User registration and login.
+- JWT-based authentication.
+- Role-based access for PATRON and LIBRARIAN users.
+- Reading list with local storage persistence.
+- Book borrowing requests.
+- Fine calculation.
+- Study-space booking with conflict checks.
+- Form validation and API error handling.
 
-ab8cc8c (Week 3 react frontend catalog)
-## Database Models
+## Technologies
 
-### User
-Stores user information, including:
-- ID
-- Email
-- Name
-- Role (PATRON or LIBRARIAN)
-- Created and updated timestamps
+Backend
+- Node.js, NestJS and TypeScript
+- PostgreSQL and Prisma ORM
+- JWT, Passport and bcrypt
+- class-validator
 
-### Genre
-Stores book genres.
-
-### Book
-Stores book information, including:
-- ID
-- Title
-- Author
-- Published year
-- Genre ID
-- Created and updated timestamps
-
-## Schema Decisions
-
-The Book model references the Genre model through a foreign key called genreId.
-
-This design establishes a one-to-many relationship between Genre and Book. One genre can have many books, while each book belongs to one genre.
-
-Using a separate Genre model avoids repeating genre information in every book record. It also makes it easier to manage genres, maintain data consistency, and retrieve books belonging to a particular genre.
-
-## Setup Instructions
-
-1. Clone the repository.
-2. Navigate into the API folder.
-3. Install dependencies:
-
-npm install
-4. Create a .env file using .env.example as a guide.
-5. Add your PostgreSQL database connection string to .env.
-6. Run database migrations:
-
-npx prisma migrate dev
-7. Insert sample data:
-
-npx prisma db seed
-8. Start the application:
-
-npm run start:dev
-## Seed Data
-
-The database seed file creates:
-
-- 5 genres
-- 15 books distributed across the genres
-
-Each book is connected to its corresponding genre using genreId.
- HEAD
-
-
-Week 3: Frontend Catalog
-
-Built a React frontend using Vite and React Router.
-
-Features
-
-- Responsive book catalog displaying books from the backend API.
-- Book detail page showing individual book information.
-- Genre filtering.
-- Debounced search by book title or author.
-- Loading, error, and empty states.
-
-Technologies
-
-- React
-- Vite
-- React Router DOM
+Frontend
+- React and Vite
 - JavaScript
+- React Router
 - CSS
 
-Running the Frontend
+Deployment
+- Render: backend and PostgreSQL
+- Vercel: frontend
 
-Navigate to the client directory:
+## Project Structure
+
+- api/ — NestJS backend, Prisma and tests
+- client/ — React frontend
+- README.md — Project documentation
+- DEPLOYMENT.md — Deployment instructions
+- CONTRIBUTIONS.md — Contributor record
+
+## Local Setup
+
+### Requirements
+- Node.js and npm
+- PostgreSQL
+
+### Backend
+
+cd api
+npm install
+Create api/.env with:
+
+DATABASE_URL="your_postgresql_connection_string"
+JWT_SECRET="your_secret_key"
+Run migrations and generate Prisma Client:
+
+npx prisma migrate deploy
+npx prisma generate
+npx prisma db seed
+npm run start:dev
+The backend runs at http://localhost:3000 by default.
+
+### Frontend
+
+In another terminal:
 
 cd client
 npm install
-npm run dev
-
-Configure the backend URL in "client/.env":
+Create client/.env:
 
 VITE_API_URL=http://localhost:3000
- ab8cc8c (Week 3 react frontend catalog)
+Start the frontend:
+
+npm run dev
+## Sample Data
+
+The seed script creates five genres and fifteen sample books.
+
+## Testing
+
+From the api/ directory:
+
+npm test
+npm run test:e2e
+The verified test run completed with five unit tests and one end-to-end test passing.
+
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## Screenshots
+
+Screenshots of the deployed application should be added before submission, including the catalogue, authentication, borrowing and study-space booking pages.
+
+## Sustainable Development Goal
+
+This project supports UN Sustainable Development Goal 4: Quality Education by helping users access library resources and manage learning activities.
+
+## Author
+
+Cliffton Maina
+
+GitHub: https://github.com/clifftonmaina-dot 
