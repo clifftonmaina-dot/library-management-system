@@ -99,7 +99,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Screenshots
 
-Screenshots of the deployed application should be added before submission, including the catalogue, authentication, borrowing and study-space booking pages.
+To be added.
 
 ## Sustainable Development Goal
 
